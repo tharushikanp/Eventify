@@ -1,0 +1,438 @@
+
+.organizer-dashboard {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 55px 0 80px;
+  min-height: 75vh;
+  color: #f8fafc;
+}
+
+.organizer-dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.organizer-dashboard-eyebrow {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.organizer-dashboard-welcome h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  margin: 12px 0;
+  font-weight: 800;
+}
+
+.organizer-dashboard-welcome p {
+  color: #a1a1aa;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.organizer-dashboard-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.organizer-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.organizer-dashboard-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px 17px;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 17px;
+  background: rgba(30, 41, 59, 0.65);
+  backdrop-filter: blur(15px);
+}
+
+.organizer-dashboard-stat-icon {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.organizer-dashboard-stat-icon.purple {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.17);
+}
+
+.organizer-dashboard-stat-icon.blue {
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.15);
+}
+
+.organizer-dashboard-stat-icon.green {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.organizer-dashboard-stat-icon.orange {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.15);
+}
+
+.organizer-dashboard-stat span {
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.organizer-dashboard-stat h2 {
+  font-size: 27px;
+  margin: 6px 0 0;
+}
+
+.organizer-dashboard-panel {
+  padding: 26px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 18px;
+  background: rgba(30, 41, 59, 0.65);
+  backdrop-filter: blur(15px);
+}
+
+.organizer-dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.organizer-dashboard-heading h2 {
+  font-size: 22px;
+  margin: 8px 0 0;
+}
+
+.organizer-dashboard-booking {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.organizer-dashboard-booking-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.15);
+  border-radius: 13px;
+}
+
+.organizer-dashboard-booking-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.organizer-dashboard-booking-info h3 {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+.organizer-dashboard-booking-info p {
+  color: #a1a1aa;
+  font-size: 12px;
+  margin: 0;
+}
+
+.organizer-dashboard-status {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.organizer-dashboard-status.confirmed {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.13);
+}
+
+.organizer-dashboard-status.pending {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.13);
+}
+
+.organizer-dashboard-status.cancelled {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.13);
+}
+
+.organizer-dashboard-booking-price {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.organizer-dashboard-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.organizer-dashboard-empty {
+  padding: 38px 15px;
+  text-align: center;
+  color: #a1a1aa;
+}
+
+.organizer-dashboard-empty svg {
+  color: #a78bfa;
+}
+
+.organizer-dashboard-empty h3 {
+  color: #f8fafc;
+  margin: 13px 0 7px;
+}
+
+.organizer-dashboard-empty p {
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.organizer-dashboard-event-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.organizer-dashboard-event-card {
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.organizer-dashboard-event-card img {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+}
+
+.organizer-dashboard-event-info {
+  padding: 15px;
+}
+
+.organizer-dashboard-event-info > span {
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.organizer-dashboard-event-info h3 {
+  font-size: 14px;
+  margin: 8px 0 13px;
+}
+
+.organizer-dashboard-event-info p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a1a1aa;
+  font-size: 11px;
+  margin: 8px 0 0;
+}
+
+.organizer-dashboard-event-info p svg {
+  flex-shrink: 0;
+}
+
+.organizer-dashboard-quick-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 17px;
+  background: rgba(91, 33, 182, 0.12);
+}
+
+.organizer-dashboard-quick-link > div,
+.organizer-dashboard-quick-link > a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.organizer-dashboard-quick-link > div > svg {
+  color: #a78bfa;
+  flex-shrink: 0;
+}
+
+.organizer-dashboard-quick-link h3 {
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.organizer-dashboard-quick-link p {
+  color: #a1a1aa;
+  font-size: 12px;
+  margin: 0;
+}
+
+.organizer-dashboard-quick-link > a {
+  color: #c4b5fd;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.organizer-dashboard-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.organizer-dashboard-error button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: white;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 950px) {
+  .organizer-dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .organizer-dashboard-event-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .organizer-dashboard {
+    padding-top: 35px;
+  }
+
+  .organizer-dashboard-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .organizer-dashboard-stat {
+    padding: 15px 11px;
+    gap: 10px;
+  }
+
+  .organizer-dashboard-stat-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .organizer-dashboard-stat span {
+    font-size: 10px;
+  }
+
+  .organizer-dashboard-stat h2 {
+    font-size: 23px;
+  }
+
+  .organizer-dashboard-panel {
+    padding: 18px 13px;
+  }
+
+  .organizer-dashboard-booking {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .organizer-dashboard-booking-info {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .organizer-dashboard-booking-price {
+    margin-left: auto;
+  }
+
+  .organizer-dashboard-event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .organizer-dashboard-event-card img {
+    height: 180px;
+  }
+
+  .organizer-dashboard-quick-link {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Light theme */
+[data-theme="light"] .organizer-dashboard {
+  color: #172033;
+}
+
+[data-theme="light"] .organizer-dashboard-stat,
+[data-theme="light"] .organizer-dashboard-panel {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+[data-theme="light"] .organizer-dashboard-event-card {
+  background: #fff;
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+[data-theme="light"] .organizer-dashboard-welcome p,
+[data-theme="light"] .organizer-dashboard-stat span,
+[data-theme="light"] .organizer-dashboard-booking-info p,
+[data-theme="light"] .organizer-dashboard-event-info p {
+  color: #64748b;
+}
+
+[data-theme="light"] .organizer-dashboard-stat h2,
+[data-theme="light"] .organizer-dashboard-heading h2,
+[data-theme="light"] .organizer-dashboard-booking-info h3,
+[data-theme="light"] .organizer-dashboard-event-info h3,
+[data-theme="light"] .organizer-dashboard-empty h3,
+[data-theme="light"] .organizer-dashboard-quick-link h3 {
+  color: #172033;
+}
