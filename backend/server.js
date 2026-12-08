@@ -6,12 +6,21 @@ require("dotenv").config();
 
 const app = express();
 
+// Allowed Frontend Origins
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://eventify-beige-ten.vercel.app"
+];
+
 // Middleware
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://eventify-beige-ten.vercel.app"
-    ]
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    }
 }));
 
 app.use(express.json());
@@ -72,7 +81,6 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Export Express app for Vercel
 // Start server locally
 if (require.main === module) {
     const PORT = process.env.PORT || 5000;

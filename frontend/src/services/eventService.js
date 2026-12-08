@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:5000/api/events';
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/events`;
 
 const getToken = () => {
     return localStorage.getItem('eventify-token');
@@ -14,7 +14,6 @@ const getHeaders = (isFormData = false) => {
     };
 };
 
-// Prepare event data
 const prepareEventData = (eventData) => {
     if (eventData.imageFile) {
         const formData = new FormData();
@@ -45,7 +44,6 @@ const prepareEventData = (eventData) => {
     };
 };
 
-// GET ALL EVENTS
 export const getAllEvents = async () => {
     const response = await fetch(API_URL);
     const data = await response.json();
@@ -57,7 +55,6 @@ export const getAllEvents = async () => {
     return data.events;
 };
 
-// GET SINGLE EVENT
 export const getEventById = async (id) => {
     const response = await fetch(`${API_URL}/${id}`);
     const data = await response.json();
@@ -69,7 +66,6 @@ export const getEventById = async (id) => {
     return data.event;
 };
 
-// GET MY EVENTS
 export const getMyEvents = async () => {
     const response = await fetch(`${API_URL}/my-events`, {
         headers: getHeaders()
@@ -84,7 +80,6 @@ export const getMyEvents = async () => {
     return data.events;
 };
 
-// CREATE EVENT
 export const createEvent = async (eventData) => {
     const prepared = prepareEventData(eventData);
 
@@ -103,7 +98,6 @@ export const createEvent = async (eventData) => {
     return data;
 };
 
-// UPDATE EVENT
 export const updateEvent = async (id, eventData) => {
     const prepared = prepareEventData(eventData);
 
@@ -122,7 +116,6 @@ export const updateEvent = async (id, eventData) => {
     return data;
 };
 
-// DELETE EVENT
 export const deleteEvent = async (id) => {
     const response = await fetch(`${API_URL}/${id}`, {
         method: 'DELETE',
