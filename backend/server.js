@@ -73,4 +73,14 @@ app.use((err, req, res, next) => {
 });
 
 // Export Express app for Vercel
+// Start server locally
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, () => {
+        console.log(`Eventify server running on port ${PORT}`);
+    });
+}
+
+// Export Express app for Vercel
 module.exports = app;

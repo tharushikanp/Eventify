@@ -1,5 +1,19 @@
 
 const Event = require('../models/Event');
+const cloudinary = require('../config/cloudinary');
+
+// Upload image to Cloudinary
+const uploadEventImage = async (file) => {
+    const base64Image = file.buffer.toString('base64');
+    const imageData = `data:${file.mimetype};base64,${base64Image}`;
+
+    const result = await cloudinary.uploader.upload(imageData, {
+        folder: 'eventify/events',
+        resource_type: 'image'
+    });
+
+    return result.secure_url;
+};
 
 // Validate event details
 const validateEvent = (data) => {
@@ -164,6 +178,10 @@ const createEvent = async (req, res) => {
             });
         }
 
+        const image = req.file
+            ? await uploadEventImage(req.file)
+            : (req.body.image || null);
+
         const eventData = {
             ...req.body,
             title: req.body.title.trim(),
@@ -171,9 +189,7 @@ const createEvent = async (req, res) => {
             category: req.body.category.trim(),
             price: Number(req.body.price),
             capacity: Number(req.body.capacity),
-            image: req.file
-                ? `/uploads/${req.file.filename}`
-                : (req.body.image || null),
+            image,
             organizer_id: req.user.id
         };
 
@@ -235,13 +251,13 @@ const updateEvent = async (req, res) => {
             });
         }
 
-        const image = req.file
-            ? `/uploads/${req.file.filename}`
-            : (
-                req.body.image !== undefined
-                    ? req.body.image
-                    : existingEvent.image
-            );
+        let image = existingEvent.image;
+
+        if (req.file) {
+            image = await uploadEventImage(req.file);
+        } else if (req.body.image !== undefined) {
+            image = req.body.image;
+        }
 
         await Event.update(eventId, {
             ...req.body,
