@@ -8,7 +8,10 @@ const app = express();
 
 // Middleware
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: [
+        "http://localhost:5173",
+        "https://eventify-beige-ten.vercel.app"
+    ]
 }));
 
 app.use(express.json());
@@ -69,9 +72,5 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Server
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-    console.log(`Eventify server running on port ${PORT}`);
-});
+// Export Express app for Vercel
+module.exports = app;
