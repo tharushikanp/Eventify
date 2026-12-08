@@ -18,7 +18,7 @@ import { getOrganizerBookings } from '../services/bookingService';
 
 import './OrganizerDashboard.css';
 
-const API_BASE_URL = 'http://localhost:5000';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/api\/?$/, '');
 
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80';
